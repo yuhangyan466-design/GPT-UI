@@ -1,0 +1,6 @@
+*.log
+*.lnk
+*.zip
+node-path.txt
+Node-runtime/
+.env*

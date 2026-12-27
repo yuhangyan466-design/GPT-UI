@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衣服透明度</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e21;color:#fff4ff;min-height:100svh;display:grid;place-content:center;font:15px system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100vw,calc((100svh - 98px)*1672/941))}
+.scene{position:relative}
+img,svg{display:block;width:100%}
+svg{position:absolute;inset:0;height:100%;pointer-events:none}
+section{position:relative;left:50%;transform:translateX(-50%);margin:22px 0;width:min(94vw,540px);display:flex;align-items:center;gap:18px;height:48px}
+output{font-variant-numeric:tabular-nums;text-align:right;width:48px;color:#f6bcea}
+input{flex:1;min-width:0;margin:0;cursor:pointer;accent-color:#f5b6e2;height:32px}
+@media(max-aspect-ratio:1/1){main{width:100vw}}
+</style>
+<main>
+<div class="scene">
+<img src="wall.png" alt="星空露台上的龙女" draggable="false">
+<svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="outfit">
+<path d="M277 258 Q295 259 324 266 Q339 269 355 287 L396 311 Q417 320 422 355 Q420 375 401 386 L398 420 Q398 437 410 455 Q419 486 441 511 Q475 552 480 605 L468 612 Q474 633 499 651 Q519 676 529 701 L516 696 L531 720 H344 Q352 683 356 633 Q342 605 337 584 Q326 636 282 676 L299 720 H234 Q202 681 143 679 Q160 623 224 596 L222 581 L249 525 L274 487 L294 459 L303 437 L304 420 L290 401 L288 361 Q299 333 304 309 Q310 280 280 260 Z"/>
+</clipPath>
+</defs>
+<image id="dress" href="dress.png" width="1280" height="720" clip-path="url(#outfit)"/>
+</svg>
+</div>
+<section><label for="amount">衣服透明度</label><input id="amount" type="range" min="0" max="100" value="0" step="0.1"><output for="amount" id="percent"></output></section>
+</main>
+<script>
+const slider=document.querySelector('#amount');
+function update(){
+ const value=slider.valueAsNumber;
+ document.querySelector('#dress').style.opacity=(100-value)/100;
+ document.querySelector('#percent').value=Math.round(value)+'%';
+}
+slider.addEventListener('input',update);
+update();
+</script>
+</html>
+
+
+
